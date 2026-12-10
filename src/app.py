@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import os
+import math
 from sidebar import show_sidebar  # Import the sidebar function
 
 # Page Configuration
@@ -89,5 +90,6 @@ pg = st.navigation([
     st.Page("pages/1_Review_Queue.py", title="Review Queue", icon="🚨"),
     st.Page("pages/2_Analytics.py", title="Analytics", icon="📊"),
     st.Page("pages/3_High_Risk.py", title="High Risk", icon="🟠"),
+    st.Page("pages/4_Reply_Suggestions.py", title="Smart Replies", icon="💬"),
 ])
 pg.run()
