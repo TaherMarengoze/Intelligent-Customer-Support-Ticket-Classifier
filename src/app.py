@@ -56,35 +56,38 @@ def load_data():
         st.error(f" File not found at: {e}")
         return None
 
-# Load the data
-df = load_data()
+# ==========================================
+# 2. Home Page & Navigation
+# ==========================================
+def home_page():
+    df = load_data()
+    if df is not None:
+        show_sidebar(df)
 
-# ==========================================
-# 2. Display Shared Sidebar
-# ==========================================
-if df is not None:
-    show_sidebar(df)
+    st.title("🎫 AI-Powered Support Ticket")
+    st.markdown("### Welcome to the AI Ticket Dashboard")
 
-# ==========================================
-# 3. Main Page Content
-# ==========================================
-st.title("🎫 AI-Powered Support Ticket")
-st.markdown("### Welcome to the AI Ticket Dashboard")
+    if df is not None:
+        st.info(" Use the sidebar to navigate to the Review Queue, High-Risk Tickets, or Analytics.")
+        
+        st.markdown("---")
+        st.markdown("""
+        **System Workflow:**
+        1. **Incoming Ticket:** Text is processed.
+        2. **AI Models:** Predict Routing, Priority, Sentiment, and Type.
+        3. **Smart Logic:** 
+           - Low confidence → **Human Review Queue**
+           - High-risk types (Bug, Outage, Security) → **High-Risk Auto-Assigned**
+           - Simple Inquiries → **Auto-Resolved**
+        4. **Analytics:** View business insights and distributions.
+        """)
+    else:
+        st.error("Please ensure all 5 CSV files are in the correct folder.")
 
-if df is not None:
-    st.info(" Use the sidebar to navigate to the Review Queue, High-Risk Tickets, or Analytics.")
-    
-    # Optional: Add a quick summary or welcome message
-    st.markdown("---")
-    st.markdown("""
-    **System Workflow:**
-    1. **Incoming Ticket:** Text is processed.
-    2. ** AI Models:** Predict Routing, Priority, Sentiment, and Type.
-    3. **Smart Logic:** 
-       - Low confidence → **Human Review Queue**
-       - High-risk types (Bug, Outage, Security) → **High-Risk Auto-Assigned**
-       - Simple Inquiries → **Auto-Resolved**
-    4. **Analytics:** View business insights and distributions.
-    """)
-else:
-    st.error("Please ensure all 5 CSV files are in the correct folder.") 
+pg = st.navigation([
+    st.Page(home_page, title="Home", icon="🏠", default=True),
+    st.Page("pages/1_Review_Queue.py", title="Review Queue", icon="🚨"),
+    st.Page("pages/2_Analytics.py", title="Analytics", icon="📊"),
+    st.Page("pages/3_High_Risk.py", title="High Risk", icon="🟠"),
+])
+pg.run()
