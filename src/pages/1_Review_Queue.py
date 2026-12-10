@@ -39,24 +39,7 @@ if df is not None:
                 # ==========================================
                 # 2. Display Sub-Team Badge
                 # ==========================================
-                if row['Predicted_Sub_Routing'] != 'N/A':
-                    st.markdown(
-                        f"""
-                        <div style="background-color: #e3f2fd; padding: 5px 10px; border-radius: 5px; display: inline-block; margin-bottom: 10px;">
-                            <strong>🔧 Sub-Team:</strong> {row['Predicted_Sub_Routing']}
-                        </div>
-                        """, 
-                        unsafe_allow_html=True
-                    )
-                else:
-                    st.markdown(
-                        """
-                        <div style="background-color: #f5f5f5; padding: 5px 10px; border-radius: 5px; display: inline-block; margin-bottom: 10px;">
-                            <strong>🔧 Sub-Team:</strong> N/A
-                        </div>
-                        """, 
-                        unsafe_allow_html=True
-                    )
+                st.markdown(f"**🔧 Sub-Team:** `{row['Predicted_Sub_Routing']}`")
 
                 # ==========================================
                 # 3. Display Ticket Text
